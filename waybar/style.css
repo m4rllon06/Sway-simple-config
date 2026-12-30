@@ -12,7 +12,7 @@
 * {
     font-family: "Iosevka Nerd Font", monospace;
     font-style: normal;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 13px;
     border: none;
     border-radius: 0;
@@ -36,6 +36,10 @@ tooltip label { color: @fg; }
 /* workspaces: bloco sólido no focado, igual ao dwm */
 #workspaces button {
     padding: 0 7px;
+    
+    min-width: 11px;
+    min-height: 11px;
+
     color: @dim;
     background: transparent;
 }
