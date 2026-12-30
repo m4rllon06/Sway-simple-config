@@ -20,7 +20,7 @@ set $accent   #8a9aab
 set $urgent   #b35c5c
 
 ### Aparência
-font pango:Iosevka Nerd Font 10
+font pango:Iosevka Nerd Font SemiBold  10
 default_border pixel 1
 titlebar_padding 6 2
 gaps inner 4
@@ -36,25 +36,33 @@ client.urgent           $urgent    $urgent    $bg    $urgent    $urgent
 client.background       $bg
 
 ### Saída / wallpaper
-# output * bg youwallpaper.jpg fill
+output * bg /home/marlon/Imagens/Wallpapers/beach.jpg  fill
 # Monitores: liste com `swaymsg -t get_outputs`
 # Ajuste para suas situações
 output HDMI-A-1 mode 1920x1080@144.000Hz position 0 0 adaptive_sync on
 output eDP-1 mode 1920x1080@60.001Hz position 1920 0
 
+### Daemon KDE Connect
+exec kdeconnect-indicator
+
+### Qt settings
+exec systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+set $qt_platform QT_QPA_PLATFORMTHEME=qt5ct
+
 # Workspaces no externo, no notebook
 # Workspaces monitor primario!
 workspace 1  output HDMI-A-1 eDP-1
+workspace 2  output HDMI-A-1 eDP-1
 workspace 3  output HDMI-A-1 eDP-1
-workspace 5  output HDMI-A-1 eDP-1
-workspace 7  output HDMI-A-1 eDP-1
+workspace 4  output HDMI-A-1 eDP-1
 
 # Workspaces segundo monitor (Notebook)
-workspace 2  output eDP-1 HDMI-A-1
-workspace 4  output eDP-1 HDMI-A-1
+workspace 5  output eDP-1 HDMI-A-1
 workspace 6  output eDP-1 HDMI-A-1
+workspace 7  output eDP-1 HDMI-A-1
 workspace 8  output eDP-1 HDMI-A-1
-# Começa com o foco no externo
+
+# Começa com o foco no externo1
 exec swaymsg focus output HDMI-A-1
 
 # Fechar a tampa desliga a tela do notebook
@@ -79,6 +87,16 @@ input type:touchpad {
     natural_scroll enabled
     dwt enabled
 }
+
+### Integração D-Bus
+exec dbus-update-activation-environment --systemd --all
+
+### Polkit
+exec exec /usr/libexec/lxqt-policykit-agent
+
+### GNOME Keyring
+exec /usr/bin/gnome-keyring-daemon --start --components=secrets
+
 
 ### Bloqueio e inatividade (opcional)
 exec swayidle -w \
@@ -172,9 +190,16 @@ bindsym XF86AudioMicMute      exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 bindsym XF86MonBrightnessUp   exec brightnessctl set 5%+
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
 
-### Screenshots (grim + slurp)
-bindsym Print       exec grim - | wl-copy
-bindsym Shift+Print exec grim -g "$(slurp)" - | wl-copy
+
+# Print de uma área selecionada para a área de transferência
+bindsym Print exec grimshot --notify copy area
+
+# Print do monitor atual salvo na pasta de imagens
+bindsym Shift+Print exec grimshot --notify save output
+
+# Print da janela ativa (salva e copia)
+bindsym Mod4+Print exec grimshot --notify savecopy active
+
 
 ### Barra
 bar {
