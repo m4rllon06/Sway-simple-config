@@ -36,7 +36,7 @@ client.urgent           $urgent    $urgent    $bg    $urgent    $urgent
 client.background       $bg
 
 ### Saída / wallpaper
-output * bg /home/marlon/Imagens/Wallpapers/beach.jpg  fill
+output * bg ~/Imagens/Wallpapers/beach.jpg  fill
 # Monitores: liste com `swaymsg -t get_outputs`
 # Ajuste para suas situações
 output HDMI-A-1 mode 1920x1080@144.000Hz position 0 0 adaptive_sync on
