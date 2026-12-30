@@ -1,0 +1,7 @@
+{
+  "sway/window": {
+      "format": "{title}",
+      "max-length": 70,
+      "tooltip": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "battery": {
+      "states": { "warning": 25, "critical": 10 },
+      "format": "bat {capacity}%",
+      "format-charging": "bat +{capacity}%",
+      "format-plugged": "bat ={capacity}%",
+      "format-full": "bat full",
+      "tooltip-format": "{timeTo}"
+  }
+}

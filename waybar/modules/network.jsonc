@@ -1,0 +1,9 @@
+{
+  "network": {
+      "format-wifi": "net {essid}",
+      "format-ethernet": "net eth",
+      "format-disconnected": "net --",
+      "tooltip-format": "{ifname} {ipaddr}  {signalStrength}%",
+      "on-click-right": "nm-connection-editor"
+  }
+}

@@ -1,0 +1,23 @@
+{
+
+  "group/cpu-stats": {
+     "orientation": "horizontal",
+     "modules": ["cpu", "temperature#cpu"]
+   },
+
+   "cpu": {
+     "interval": 5,
+     "format": "cpu {usage}%",
+     "tooltip": true
+   },
+
+   "temperature#cpu": {
+     "interval": 5,
+     "critical-threshold": 85,
+     "format": "{temperatureC}°C ",
+     "format-critical": "   {temperatureC}°C ",
+
+     "hwmon-path": "/sys/class/hwmon/hwmon6/temp1_input",
+     "tooltip": true
+   }
+}

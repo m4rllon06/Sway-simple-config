@@ -1,0 +1,18 @@
+{
+"mpris": {
+  "interval": 1,
+  "format": "{player_icon} {artist} - {title} [{position}/{length}] ",
+  "format-paused": "{status_icon} <i>{artist} - {title} [{position}/{length}]</i> ",
+
+  "player-icons": {
+    "default": "⏸",
+  },
+
+  "status-icons": {
+    "paused": "▶"
+  },
+
+  "ignored-players": ["firefox" , "brave"]
+}
+
+}
